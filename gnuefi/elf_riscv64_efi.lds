@@ -32,7 +32,7 @@ SECTIONS
   _reloc_size = _ereloc - _reloc;
   . = ALIGN(4096);
   _data = .;
-  .dynamic  : { *(.dynamic) }
+  .dynamic  : { _DYNAMIC = ABSOLUTE(.); *(.dynamic) }
   . = ALIGN(4096);
   .data :
   {
